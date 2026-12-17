@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetztliSMP | Portal oficial</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #101629;
+      color: #edf0fa;
+    }
+
+    header {
+      text-align: center;
+      padding: 55px 20px 35px;
+      background: linear-gradient(145deg, #202e50, #101629);
+      border-bottom: 1px solid #7786a8;
+    }
+
+    header h1 {
+      font-size: clamp(36px, 9vw, 58px);
+      margin: 0;
+      letter-spacing: 3px;
+    }
+
+    header p {
+      color: #c0cbe0;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 17px;
+      background: #0b1120;
+    }
+
+    nav a {
+      color: #dce4f5;
+      text-decoration: none;
+    }
+
+    main {
+      width: min(100% - 32px, 950px);
+      margin: 40px auto;
+    }
+
+    h2 {
+      color: #c4d2f1;
+      text-align: center;
+      font-weight: normal;
+    }
+
+    .intro {
+      text-align: center;
+      line-height: 1.8;
+      color: #c1c9da;
+      margin-bottom: 45px;
+    }
+
+    .catalogo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 15px;
+    }
+
+    .personaje {
+      background: #1b2741;
+      border: 1px solid #536587;
+      border-radius: 12px;
+      padding: 18px 12px;
+      text-align: center;
+    }
+
+    .personaje h3 {
+      margin: 5px 0 12px;
+      font-size: 17px;
+    }
+
+    .personaje p {
+      color: #b9c7df;
+      font-size: 13px;
+      margin: 7px 0;
+    }
+
+    .estado {
+      color: #e7c9a3;
+      font-size: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: #aebbd3;
+      border-top: 1px solid #536587;
+      margin-top: 55px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>☾ MetztliSMP</h1>
+    <p>PORTAL OFICIAL</p>
+  </header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#personajes">Personajes</a>
+    <a href="#reglamento">Reglamento</a>
+  </nav>
+
+  <main>
+    <section id="inicio">
+      <h2>Bienvenidos a MetztliSMP</h2>
+      <p class="intro">
+        Un espacio para reunir personajes, historias
+        y nuevas aventuras.
+      </p>
+    </section>
+
+    <section id="personajes">
+      <h2>Catálogo de personajes</h2>
+      <p class="intro">
+        Aquí podrás consultar los personajes disponibles
+        y los que ya pertenecen a un miembro del servidor.
+      </p>
+
+      <div class="catalogo" id="catalogo"></div>
+    </section>
+
+    <section id="reglamento">
+      <h2>Reglamento</h2>
+      <p class="intro">
+        Próximamente encontrarás aquí las normas
+        de nuestra comunidad.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    ☾ MetztliSMP · Todos los derechos reservados
+  </footer>
+
+  <script>
+    const personajes = [
+      "Sunny", "Roier", "Luzu", "Quackity", "Tubbo",
+      "Juanqubito", "Wilbur", "Baghera", "Coldified",
+      "Aquino", "Georgenotfound", "Katie b", "Mike",
+      "Spreen", "Jschlatt", "Tina", "Kristen", "Molly",
+      "Farfadox", "Conterstine", "Aldogeo", "mugm",
+      "Spoke", "Captainpuffy", "Alan2k2", "Parrot",
+      "Rubius", "Technoblade", "Vegeta777"
+    ];
+
+    const catalogo = document.getElementById("catalogo");
+
+    personajes.forEach(nombre => {
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "personaje";
+      tarjeta.innerHTML = `
+        <h3>${nombre}</h3>
+        <p>Usuario: Por identificar</p>
+        <p>Serie: Por confirmar</p>
+        <span class="estado">● Ocupado</span>
+      `;
+      catalogo.appendChild(tarjeta);
+    });
+  </script>
+</body>
+</html>
